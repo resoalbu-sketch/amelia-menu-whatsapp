@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amélia Saúde | Menu de atendimento</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#202339;background:#f7f6fa;--brand:#553477;--muted:#59546b;--line:#e4deec}
+*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1120px;margin:auto;padding-inline:clamp(16px,5vw,56px)}
+header{padding-block:38px 24px}.brand{color:var(--brand);font-weight:800;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.04;letter-spacing:-.05em;margin:12px 0}p{line-height:1.55;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}.chat-head{padding:18px 22px;background:var(--brand);color:white;font-weight:700}
+.chat{max-height:420px;overflow:auto;padding:20px;background:#f0edf6;min-height:240px}.bubble{background:white;border-radius:12px;padding:12px 14px;margin:0 0 12px;max-width:95%;color:#262037;white-space:pre-line}.sent{background:#e0efd9;margin-left:auto;width:fit-content}
+.actions{padding:16px;display:grid;gap:7px}.choice{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+button{background:white;color:var(--brand);font:inherit;font-weight:650;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px}
+button:hover{background:#f0e8f7}button:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}.side{padding:22px}h2{font-size:1.35rem;margin:0 0 12px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;margin-bottom:8px}.statuses{display:flex;flex-wrap:wrap;gap:8px}.statuses label{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer}.statuses label:has(:checked){background:#eee4f7;color:#41265e}.statuses input{accent-color:var(--brand)}
+.technical{grid-column:1/-1;padding:22px}.technical li{margin-bottom:8px}.scroll-table{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.rule{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:650}
+footer{padding-block:16px 32px;color:var(--muted);font-size:.88rem}@media(max-width:740px){.layout{grid-template-columns:1fr}.side{order:-1}.overview{grid-column:1}} 
+
+.phone{width:min(100%,400px);margin:auto;position:relative;border:8px solid #292136;border-radius:32px;box-shadow:0 16px 32px #35204e20;display:flex;flex-direction:column;height:620px;max-height:80dvh;background:#f0edf6}
+.phone .chat-head{display:flex;align-items:center;gap:12px;padding:13px 16px}.avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#fff;color:var(--brand)}
+.chat-head small{display:block;font-size:.72rem;color:#f3e7ff;font-weight:500}.phone .chat{flex:1;max-height:none;min-height:0;padding:12px;font-size:.91rem}.phone .bubble{padding:9px 11px;margin-bottom:8px}
+.phone .actions{padding:8px 12px 12px;background:#f0edf6}.phone .actions button{font-size:.88rem}.phone .actions .open-list{color:white;background:var(--brand)}
+.sheet{position:absolute;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:86%;padding:0;border:0;border-radius:20px 20px 0 0;color:inherit;box-shadow:0 -10px 40px #29163236;z-index:1}
+.sheet:not([hidden]){display:flex;flex-direction:column}.sheet-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:#faf7fd;border-bottom:1px solid var(--line)}.sheet-head h2{margin:0;font-size:1rem}
+.sheet .rows{overflow:auto;padding:6px 12px 14px}.sheet .choice{border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:48px}.choice small{display:block;font-weight:400;color:var(--muted)}.choice .chevron{color:var(--brand)}
+#flow{margin-top:18px}.fact{padding:10px 12px;background:#f8f5fb;border-radius:10px;margin:8px 0}.fact p{margin:4px 0 0}
+.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.group-grid article{border:1px solid var(--line);padding:14px;border-radius:12px}.group-grid h3{margin:0}.group-grid p{margin:5px 0}.group-grid ol{padding-left:22px}
+@media(max-width:740px){.side{order:0}.phone{height:560px}.controls{grid-column:1}.layout{gap:16px}}
+</style>
+<header><div class="brand">Amélia Saúde</div><h1>Atendimento pelo WhatsApp</h1><p>Simule o que o beneficiário vê em cada situação do contrato.</p></header>
+<main class="layout">
+<section class="controls" style="grid-column:1/-1" aria-labelledby="settings-title">
+<h2 id="settings-title">Navegue como o beneficiário</h2>
+<fieldset><legend>Situação do contrato</legend><div class="statuses" id="statuses">
+<label><input type="radio" name="status" value="ativo" checked> Ativo</label>
+<label><input type="radio" name="status" value="suspenso"> Suspenso</label>
+<label><input type="radio" name="status" value="cancelado"> Cancelado</label>
+<button type="button" id="reset">Reiniciar conversa</button>
+</div></fieldset>
+</section>
+<section class="card phone" aria-label="Simulador de conversa">
+<div class="chat-head"><span class="avatar" aria-hidden="true">A</span><div>Amélia Saúde<small>Conversa de demonstração</small></div></div>
+<div class="chat" id="chat" role="log"></div>
+<nav class="actions" id="actions" aria-label="Respostas da conversa"></nav>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title" hidden>
+<div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" id="sheet-close" aria-label="Fechar opções">✕</button></div>
+<div class="rows" id="rows"></div>
+</dialog>
+</section>
+<section class="card side" aria-label="Ficha da opção">
+<div class="brand">Ficha da opção</div>
+<div id="flow"></div>
+<div class="rule"><h2>Estrutura neste estado</h2><div id="overview"></div></div>
+</section>
+<section class="card technical" aria-labelledby="by-status-title">
+<h2 id="by-status-title">Menu por situação do contrato</h2>
+<div class="group-grid" id="by-status"></div>
+</section>
+<section class="card technical" aria-labelledby="matrix-title">
+<h2 id="matrix-title">Serviços e dependências</h2>
+<p>Os modos de atendimento abaixo reproduzem a proposta da SIX para discussão. As integrações e filas da Amélia Saúde estão pendentes de validação.</p>
+<div class="scroll-table"><table><thead><tr><th>Serviço</th><th>Fluxo proposto</th><th>Dados ou operação a validar</th></tr></thead><tbody id="matrix"></tbody></table></div>
+</section>
+<section class="card technical">
+<h2>Validações da integração</h2>
+<ul>
+<li><strong>Financeiro.</strong> Confirmar Pix, consulta a faturas pagas e emissão de recibo. Validar o envio de e-mail em ambiente de teste.</li>
+<li><strong>Comercial.</strong> Confirmar tabela de valores, preço para dependentes e se a simulação de preço cria registros.</li>
+<li><strong>Canais da Amélia.</strong> Confirmar links oficiais do aplicativo, manual e rede credenciada.</li>
+<li><strong>Solicitações.</strong> Confirmar filas, códigos, abertura de protocolo e registro no sistema responsável.</li>
+<li><strong>Documentos.</strong> Verificar permissões de acesso, ano disponível para IR e abertura da proposta e da carteirinha no celular.</li>
+</ul>
+</section>
+</main>
+<footer>Protótipo para validação interna. Todas as respostas são simuladas.</footer>
+<script>
+"use strict";
+const services = {
+  boletos: { title: "Boletos e pagamentos", children: ["segunda","ir","email","reajuste","financeiro"] },
+  segunda: { title: "2ª via do boleto", reply: "Em produção, a segunda via depende da validação do cadastro e da consulta de faturas." },
+  ir: { title: "Imposto de Renda", reply: "A equipe orienta como obter o demonstrativo de pagamentos." },
+  email: { title: "Boletos por e-mail", reply: "A equipe pode verificar o envio após confirmar o e-mail cadastrado." },
+  reajuste: { title: "Reajuste", reply: "A equipe pode verificar as informações de reajuste aplicáveis ao seu contrato." },
+  financeiro: { title: "Outros financeiros", reply: "A equipe financeira pode orientar sobre recibos, vencimentos e outros assuntos." },
+  carteira: { title: "Carteirinha e app", reply: "A equipe orienta como acessar a carteirinha digital e o aplicativo da Amélia Saúde." },
+  reativar: { title: "Regularizar contrato", reply: "A equipe pode verificar sua situação e orientar sobre as etapas de regularização." },
+  solicitacoes: { title: "Solicitações", children: ["cadastro","incluir","excluir","opcional","documentos","carta","troca","cancelar","obito"] },
+  cadastro: { title: "Alteração cadastral", reply: "A equipe orienta como atualizar os dados cadastrais." },
+  incluir: { title: "Incluir dependente", reply: "A equipe orienta sobre critérios, documentos e prazos para inclusão." },
+  excluir: { title: "Excluir dependente", reply: "A equipe orienta sobre a solicitação de exclusão de dependente." },
+  opcional: { title: "Excluir dental/opcional", reply: "A equipe verifica se há cobertura opcional contratada e orienta sobre a exclusão." },
+  documentos: { title: "Documentos", children: ["resumo","outrosdocs"] },
+  resumo: { title: "Resumo do contrato", reply: "A equipe orienta como consultar as informações do seu contrato." },
+  outrosdocs: { title: "Outros documentos", reply: "A equipe orienta como solicitar uma cópia da proposta ou outros documentos." },
+  carta: { title: "Carta de permanência", reply: "A equipe orienta como solicitar a carta de permanência." },
+  troca: { title: "Trocar de plano", reply: "A equipe pode informar as opções de plano e as condições aplicáveis." },
+  cancelar: { title: "Cancelar contrato", reply: "A equipe orienta sobre o processo e os canais de cancelamento." },
+  obito: { title: "Cancelamento por óbito", reply: "A equipe orienta sobre os documentos e o canal para abrir a solicitação." },
+  outros: { title: "Outros assuntos", reply: "A equipe pode orientar você sobre outros serviços da Amélia Saúde." },
+  docsCancelado: { title: "Documentos", reply: "A equipe orienta sobre os documentos disponíveis após o cancelamento." }
+};
+const menus = {
+  ativo: { label: "Ativo", items: ["boletos","carteira","solicitacoes","outros"], note: "Inclui acesso à carteirinha e orientações sobre o app." },
+  suspenso: { label: "Suspenso", items: ["reativar","boletos","solicitacoes","outros"], note: "A regularização aparece primeiro. A carteirinha fica reservada ao contrato ativo." },
+  cancelado: { label: "Cancelado", items: ["boletos","docsCancelado","carta","outros"], note: "Acesso a opções financeiras, documentos, carta de permanência e atendimento." }
+};
+const chat = document.querySelector("#chat");
+const actions = document.querySelector("#actions");
+const overview = document.querySelector("#overview");
+let status = "ativo";
+let path = [];
+let stage = "menu";
+const sheet = document.querySelector("#sheet");
+const sheetTitle = document.querySelector("#sheet-title");
+const sheetRows = document.querySelector("#rows");
+const descriptions = {
+  boletos: "2ª via, demonstrativos, débitos e reajuste",
+  carteira: "Carteirinha digital e aplicativo da Amélia",
+  solicitacoes: "Cadastro, dependentes, documentos e cancelamento",
+  reativar: "Consulte pendências e veja como regularizar",
+  segunda: "Consulte os boletos em aberto",
+  ir: "Demonstrativo anual de pagamentos",
+  email: "Envio para o e-mail cadastrado",
+  reajuste: "Consulte a próxima data de reajuste",
+  financeiro: "Recibos, vencimentos e negociação",
+  cadastro: "Endereço, telefone ou e-mail",
+  incluir: "Carências e instruções para inclusão",
+  excluir: "Solicite a exclusão de um dependente",
+  opcional: "Veja a cobertura opcional contratada",
+  documentos: "Resumo do contrato, proposta e demonstrativos",
+  resumo: "Produto, beneficiários e situação contratual",
+  outrosdocs: "Proposta assinada e demonstrativos",
+  carta: "Solicite à equipe de documentos",
+  troca: "Conheça as opções com a equipe comercial",
+  cancelar: "Orientação sobre o cancelamento",
+  obito: "Orientação sobre a documentação",
+  outros: "Fale com a equipe de atendimento",
+  docsCancelado: "Documentos disponíveis após o cancelamento",
+  back: "Retorna à lista anterior"
+};
+function renderByStatus() {
+  const grid = document.querySelector("#by-status");
+  for (const menu of Object.values(menus)) {
+    const article = document.createElement("article");
+    const heading = document.createElement("h3");
+    heading.textContent = menu.label;
+    const list = document.createElement("ol");
+    for (const id of menu.items) {
+      const entry = document.createElement("li");
+      entry.textContent = services[id].title;
+      list.append(entry);
+    }
+    const note = document.createElement("p");
+    note.textContent = menu.note;
+    article.append(heading, list, note);
+    grid.append(article);
+  }
+}
+const flows = {
+  segunda: ["Bot resolve", "Contratos e faturas emitidas/vencidas; PDF e linha digitável"],
+  ir: ["Bot resolve", "Demonstrativo de pagamentos por contrato e ano"],
+  email: ["Bot resolve", "Solicitação de envio ao e-mail cadastrado"],
+  reajuste: ["Bot resolve", "Data do próximo reajuste; percentual depende de consulta"],
+  financeiro: ["Equipe", "Fila Financeiro; recibo, vencimento e negociação"],
+  carteira: ["Bot resolve", "Carteirinha dos beneficiários ativos e canais oficiais"],
+  reativar: ["Bot + equipe", "Situação contratual e débitos; fila Financeiro"],
+  cadastro: ["Bot + equipe", "Dados cadastrais; fila Cadastro para alteração"],
+  incluir: ["Bot + equipe", "Carências do produto; fila Cadastro para inclusão"],
+  excluir: ["Bot + equipe", "Dependentes do contrato; fila Cadastro para exclusão"],
+  opcional: ["Bot + equipe", "Opcionais contratados; fila Cadastro"],
+  resumo: ["Bot resolve", "Produto, situação, beneficiários e opcionais"],
+  outrosdocs: ["Bot + equipe", "Proposta assinada e demonstrativo; fila Documentos"],
+  carta: ["Equipe", "Datas de vigência e emissão pela fila Documentos"],
+  troca: ["Equipe", "Fila Comercial; produtos e valores aplicáveis"],
+  cancelar: ["Bot + equipe", "Situação e data de exclusão; fila Cancelamento"],
+  obito: ["Equipe", "Fila Cancelamento; orientação sobre documentação"],
+  outros: ["Equipe", "Fila geral de Atendimento"],
+  docsCancelado: ["Bot + equipe", "Anexos e demonstrativos disponíveis após cancelamento"]
+};
+const queues = {
+  financeiro: "Financeiro", reativar: "Financeiro", cadastro: "Cadastro", incluir: "Cadastro",
+  excluir: "Cadastro", opcional: "Cadastro", outrosdocs: "Documentos", docsCancelado: "Documentos",
+  carta: "Documentos", troca: "Comercial", cancelar: "Cancelamento", obito: "Cancelamento", outros: "Atendimento"
+};
+const examples = {
+  segunda: () => status === "ativo"
+    ? "Fatura de exemplo · Outubro · R$ 189,90 · Emitida. PDF e linha digitável ilustrativos."
+    : "Faturas de exemplo · Setembro e outubro · R$ 189,90 cada · Vencidas.",
+  ir: () => "Anexo de exemplo · Demonstrativo de pagamentos.pdf",
+  email: () => "Envio simulado dos boletos ao e-mail cadastrado.",
+  reajuste: () => "Exemplo de data do próximo reajuste · 01/08/2027.",
+  carteira: () => "Anexo de exemplo · Carteirinha digital.pdf",
+  reativar: () => "Exemplo de pendência · 2 faturas vencidas, total de R$ 379,80.",
+  resumo: () => "Plano de exemplo · 1 titular e 1 dependente · Situação " + menus[status].label.toLowerCase() + ".",
+  outrosdocs: () => "Anexos de exemplo · Proposta assinada.pdf e Demonstrativo de pagamentos.pdf",
+  docsCancelado: () => "Anexos de exemplo · Proposta assinada.pdf e Demonstrativo de pagamentos.pdf"
+};
+let shown = "";
+let transferred = false;
+
+function renderMatrix() {
+  const matrix = document.querySelector("#matrix");
+  for (const [id, flow] of Object.entries(flows)) {
+    const row = document.createElement("tr");
+    for (const value of [services[id].title, ...flow]) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    }
+    matrix.append(row);
+  }
+}
+
+function renderFlow(id, rows) {
+  const panel = document.querySelector("#flow");
+  const title = document.createElement("h2");
+  title.textContent = id ? services[id].title : "Menu principal";
+  panel.replaceChildren(title);
+  const fact = (label, value) => {
+    const box = document.createElement("div");
+    box.className = "fact";
+    const heading = document.createElement("strong");
+    heading.textContent = label;
+    const detail = document.createElement("p");
+    detail.textContent = value;
+    box.append(heading, detail);
+    panel.append(box);
+  };
+  if (rows.length) {
+    const keys = id ? [...rows, "back"] : rows;
+    const titleLength = Math.max(...keys.map(key => (services[key]?.title || "Voltar").length));
+    const descriptionLength = Math.max(...keys.map(key => descriptions[key].length));
+    fact("O que o beneficiário vê", id ? descriptions[id] : menus[status].note);
+    fact("Limites da lista", keys.length + " de 10 opções · " + titleLength + " de 24 caracteres no título · " + descriptionLength + " de 72 na descrição.");
+  } else {
+    fact("Atendimento proposto", flows[id][0]);
+    fact("Dados ou operação a validar", flows[id][1]);
+    if (queues[id]) fact("Fila simulada", queues[id]);
+  }
+}
+
+function closeSheet() {
+  sheet.close();
+  sheet.hidden = true;
+}
+
+function openSheet(current, rows) {
+  sheetTitle.textContent = current ? services[current].title : "Como podemos ajudar?";
+  sheetRows.replaceChildren();
+  const addRow = (title, description, select) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "choice";
+    const content = document.createElement("span");
+    content.textContent = title;
+    const detail = document.createElement("small");
+    detail.textContent = description;
+    content.append(detail);
+    const arrow = document.createElement("span");
+    arrow.className = "chevron";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "›";
+    row.append(content, arrow);
+    row.addEventListener("click", () => {
+      closeSheet();
+      select();
+      render();
+      actions.querySelector("button")?.focus();
+    });
+    sheetRows.append(row);
+  };
+  for (const id of rows) addRow(services[id].title, descriptions[id], () => {
+    if (services[id].children) bubble(services[id].title, true);
+    path.push(id);
+  });
+  if (current) addRow("Voltar", descriptions.back, () => path.pop());
+  sheet.hidden = false;
+  sheet.show();
+  sheetRows.querySelector("button")?.focus();
+}
+
+function bubble(message, sent = false) {
+  const element = document.createElement("p");
+  element.className = sent ? "bubble sent" : "bubble";
+  element.textContent = message;
+  chat.append(element);
+}
+
+function button(title, run, opensList = false) {
+  const element = document.createElement("button");
+  element.type = "button";
+  element.textContent = title;
+  if (opensList) element.className = "open-list";
+  element.addEventListener("click", () => {
+    run();
+    if (opensList) return;
+    render();
+    actions.querySelector("button")?.focus();
+  });
+  actions.append(element);
+}
+
+function itemsFor(id) {
+  const items = services[id].children;
+  if (id === "boletos" && status === "cancelado") return items.filter(item => item !== "reajuste");
+  return items;
+}
+
+function render() {
+  const menu = menus[status];
+  const current = path.at(-1);
+  const service = services[current];
+  const state = stage + ":" + (current || "") + ":" + transferred;
+  const changed = shown !== state;
+  shown = state;
+  actions.replaceChildren();
+  const rows = service?.children ? itemsFor(current) : current ? [] : menu.items;
+  renderFlow(current, rows);
+  if (stage === "fim") {
+    if (changed) bubble("Atendimento encerrado. Obrigado pelo contato!");
+    button("Iniciar nova conversa", reset);
+  } else if (transferred) {
+    if (changed) bubble("Encaminhamento simulado para a fila " + queues[current] + ".");
+    button("Menu principal", returnToMenu);
+    button("Encerrar atendimento", finish);
+  } else if (service?.reply) {
+    if (changed) {
+      bubble(service.title, true);
+      if (examples[current]) bubble(examples[current]());
+      bubble(service.reply);
+    }
+    if (current === "reativar") button("Ver boletos", () => { path = ["boletos", "segunda"]; });
+    if (queues[current]) button("Falar com a equipe", () => {
+      bubble("Falar com a equipe", true);
+      transferred = true;
+    });
+    button("Voltar", () => path.pop());
+    button("Menu principal", returnToMenu);
+    button("Encerrar atendimento", finish);
+  } else {
+    if (changed) bubble(current ? service.title + ". Selecione um assunto." : "Veja as opções de atendimento.");
+    button("Ver opções", () => openSheet(current, rows), true);
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function returnToMenu() {
+  transferred = false;
+  path = [];
+}
+
+function finish() {
+  returnToMenu();
+  stage = "fim";
+}
+
+function renderOverview() {
+  document.querySelector("#rule").textContent = menus[status].note;
+  overview.replaceChildren();
+  for (const id of menus[status].items) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = services[id].title;
+    details.append(summary);
+    if (services[id].children) {
+      const list = document.createElement("ul");
+      for (const child of itemsFor(id)) {
+        const entry = document.createElement("li");
+        const nested = services[child].children;
+        entry.textContent = services[child].title;
+        if (nested) entry.textContent += " — " + nested.map(item => services[item].title).join(", ");
+        list.append(entry);
+      }
+      details.append(list);
+    } else {
+      const description = document.createElement("p");
+      description.textContent = services[id].reply;
+      details.append(description);
+    }
+    overview.append(details);
+  }
+}
+
+function reset() {
+  closeSheet();
+  stage = "menu";
+  returnToMenu();
+  shown = "";
+  chat.replaceChildren();
+  bubble("Identificação de exemplo", true);
+  bubble("Cadastro de exemplo confirmado.");
+  if (status === "suspenso") bubble("Seu contrato está suspenso. Há pagamentos em aberto na simulação.");
+  if (status === "cancelado") bubble("Seu contrato de exemplo foi cancelado em 30/09/2026.");
+}
+
+document.querySelector("#sheet-close").addEventListener("click", () => {
+  closeSheet();
+  actions.querySelector("button")?.focus();
+});
+sheet.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeSheet();
+    actions.querySelector("button")?.focus();
+  }
+});
+
+document.querySelector("#statuses").addEventListener("change", event => {
+  status = event.target.value;
+  reset();
+  render();
+  renderOverview();
+});
+document.querySelector("#reset").addEventListener("click", () => {
+  reset();
+  render();
+  actions.querySelector("button").focus();
+});
+reset();
+render();
+renderOverview();
+renderMatrix();
+renderByStatus();
+</script>
+</html>
