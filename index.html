@@ -30,7 +30,7 @@ footer{padding-block:16px 32px;color:var(--muted);font-size:.88rem}@media(max-wi
 .group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.group-grid article{border:1px solid var(--line);padding:14px;border-radius:12px}.group-grid h3{margin:0}.group-grid p{margin:5px 0}.group-grid ol{padding-left:22px}
 @media(max-width:740px){.side{order:0}.phone{height:560px}.controls{grid-column:1}.layout{gap:16px}}
 </style>
-<header><div class="brand">Amélia Saúde</div><h1>Atendimento pelo WhatsApp</h1><p>Simule o que o beneficiário vê em cada situação do contrato.</p></header>
+<header><div class="brand">Amélia Saúde</div><h1>Atendimento pelo WhatsApp</h1><p>Explore o menu do bot da Amélia Saúde, a conversa do beneficiário e o encaminhamento de cada serviço conforme a situação do contrato.</p><div class="group-grid" id="legend" aria-label="Modos de atendimento"></div></header>
 <main class="layout">
 <section class="controls" style="grid-column:1/-1" aria-labelledby="settings-title">
 <h2 id="settings-title">Navegue como o beneficiário</h2>
@@ -56,16 +56,16 @@ footer{padding-block:16px 32px;color:var(--muted);font-size:.88rem}@media(max-wi
 <div class="rule"><h2>Estrutura neste estado</h2><div id="overview"></div></div>
 </section>
 <section class="card technical" aria-labelledby="by-status-title">
-<h2 id="by-status-title">Menu por situação do contrato</h2>
+<h2 id="by-status-title">O menu inteiro de uma vez</h2><div class="group-grid" id="tree"></div><h3>Como o menu muda conforme a situação do contrato</h3>
 <div class="group-grid" id="by-status"></div>
 </section>
 <section class="card technical" aria-labelledby="matrix-title">
-<h2 id="matrix-title">Serviços e dependências</h2>
+<h2 id="matrix-title">Comparativo com o menu de referência</h2>
 <p>Os modos de atendimento abaixo reproduzem a proposta da SIX para discussão. As integrações e filas da Amélia Saúde estão pendentes de validação.</p>
-<div class="scroll-table"><table><thead><tr><th>Serviço</th><th>Fluxo proposto</th><th>Dados ou operação a validar</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<div class="scroll-table"><table><thead><tr><th>Opção de referência</th><th>Atendimento proposto</th><th>O que o bot faz</th><th>Dado da API na SIX</th><th>Caminho na Amélia</th></tr></thead><tbody id="matrix"></tbody></table></div>
 </section>
 <section class="card technical">
-<h2>Validações da integração</h2>
+<h2>O que confirmar para integrar com a Amélia</h2>
 <ul>
 <li><strong>Financeiro.</strong> Confirmar Pix, consulta a faturas pagas e emissão de recibo. Validar o envio de e-mail em ambiente de teste.</li>
 <li><strong>Comercial.</strong> Confirmar tabela de valores, preço para dependentes e se a simulação de preço cria registros.</li>
@@ -74,7 +74,14 @@ footer{padding-block:16px 32px;color:var(--muted);font-size:.88rem}@media(max-wi
 <li><strong>Documentos.</strong> Verificar permissões de acesso, ano disponível para IR e abertura da proposta e da carteirinha no celular.</li>
 </ul>
 </section>
-</main>
+<section class="card technical">
+<h2>Decisões de desenho</h2>
+<ul>
+<li>As listas agrupam assuntos e contabilizam Voltar no limite de 10 opções. Os títulos e as descrições são conferidos na ficha do menu.</li>
+<li>A demonstração financeira usa valores por fatura. Na referência, alguns cadastros tinham mensalidade zerada e saldo com sinal invertido.</li>
+<li>A proposta assinada precisa ser testada no celular. A referência relatou um PDF de aproximadamente 7,5 MB retornado como texto.</li>
+<li>A situação do contrato determina quais opções aparecem. O cancelado conserva acesso a documentos e à carta de permanência.</li>
+</ul></section></main>
 <footer>Protótipo para validação interna. Todas as respostas são simuladas.</footer>
 <script>
 "use strict";
@@ -186,6 +193,11 @@ const queues = {
   carta: "Documentos", troca: "Comercial", cancelar: "Cancelamento", obito: "Cancelamento", outros: "Atendimento"
 };
 const examples = {
+  cadastro: () => "Cadastro de exemplo · Rua das Flores, 120 · telefone (21) 9••••-4821 · ma•••@example.com.",
+  incluir: () => "Exemplos de faixas consultadas: sem plano anterior, 1 a 6 meses, 6 a 12 meses e acima de 12 meses.",
+  excluir: () => "Dependente de exemplo encontrado: João Souza.",
+  opcional: () => "Cobertura opcional de exemplo: Odonto.",
+
   segunda: () => status === "ativo"
     ? "Fatura de exemplo · Outubro · R$ 189,90 · Emitida. PDF e linha digitável ilustrativos."
     : "Faturas de exemplo · Setembro e outubro · R$ 189,90 cada · Vencidas.",
@@ -201,16 +213,64 @@ const examples = {
 let shown = "";
 let transferred = false;
 
+
+const reference = [
+  ["Boleto/Pix para pagamento","segunda","fatura/procurarPorContrato","boletos/segunda","Entrega exemplos de fatura em aberto, com PDF e linha digitável. Pix depende de validação."],
+  ["Outros assuntos financeiros","financeiro","demonstrativoPagamento","boletos/financeiro","Oferece demonstrativo e boletos no menu financeiro. Recibos e vencimentos seguem para a equipe.","Bot + equipe"],
+  ["Reativação","reativar","statusContrato e faturas","reativar","Apresenta pendências, abre os boletos e oferece atendimento para regularizar."],
+  ["Carteirinha e canais da operadora","carteira","linkCarteiraProvisoria","carteira","Simula a entrega da carteirinha e a orientação para acessar o app."],
+  ["Inclusão de dependente","incluir","carencia/procurarPorConvenio","solicitacoes/incluir","Orienta sobre carências e encaminha o pedido para Cadastro."],
+  ["Reajuste","reajuste","convenio.dataProximoReajuste","boletos/reajuste","Informa a data de exemplo. O percentual depende de consulta."],
+  ["Alternativas de plano","troca","tabela/procurarPorConvenio","solicitacoes/troca","Encaminha para Comercial para verificar opções e valores."],
+  ["Carta de permanência","carta","—","solicitacoes/carta","Encaminha a emissão para Documentos. No cancelado, fica no menu principal."],
+  ["Outros documentos","outrosdocs","contrato.anexoList","solicitacoes/documentos/outrosdocs","Mostra a proposta assinada e o demonstrativo de exemplo e oferece encaminhamento."],
+  ["Alteração cadastral","cadastro","beneficiarioList","solicitacoes/cadastro","Mostra dados simulados e encaminha a atualização para Cadastro."],
+  ["Cancelamento do contrato","cancelar","statusContrato e dataExclusao","solicitacoes/cancelar","Encaminha o pedido. No contrato cancelado, a mensagem inicial mostra a data."],
+  ["Cancelamento por óbito","obito","—","solicitacoes/obito","Encaminha para orientação sobre a documentação."],
+  ["Exclusão de dependente","excluir","beneficiarioList","solicitacoes/excluir","Mostra dependente fictício e encaminha para Cadastro."],
+  ["Exclusão de plano dental","opcional","opcionalList","solicitacoes/opcional","Mostra cobertura de exemplo e encaminha a exclusão."],
+  ["Exclusão de opcionais","opcional","opcionalList","solicitacoes/opcional","Mostra o opcional de exemplo e encaminha para Cadastro."],
+  ["Outros assuntos","outros","—","outros","Encaminha para a fila geral de Atendimento."]
+];
+function addText(parent, tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  parent.append(element);
+  return element;
+}
+
 function renderMatrix() {
   const matrix = document.querySelector("#matrix");
-  for (const [id, flow] of Object.entries(flows)) {
+  const counts = { "Bot resolve": 0, "Bot + equipe": 0, "Equipe": 0 };
+  for (const [label, id, source, route, behavior, mode = flows[id][0]] of reference) {
+    counts[mode]++;
     const row = document.createElement("tr");
-    for (const value of [services[id].title, ...flow]) {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.append(cell);
-    }
+    const destination = route.split("/").map(key => services[key].title).join(" › ");
+    for (const value of [label, mode, behavior, source, destination]) addText(row, "td", value);
     matrix.append(row);
+  }
+  const legend = document.querySelector("#legend");
+  for (const [mode, count] of Object.entries(counts)) {
+    const card = document.createElement("article");
+    addText(card, "strong", mode);
+    addText(card, "p", count + " de " + reference.length + " opções de referência");
+    legend.append(card);
+  }
+
+  const tree = document.querySelector("#tree");
+  const ids = new Set(Object.values(menus).flatMap(menu => menu.items));
+  for (const id of ids) {
+    const service = services[id];
+    const card = document.createElement("article");
+    addText(card, "h3", service.title);
+    addText(card, "p", Object.values(menus).filter(menu => menu.items.includes(id)).map(menu => menu.label).join(" · "));
+    addText(card, "p", descriptions[id]);
+    for (const child of service.children || []) {
+      const item = services[child];
+      const nested = item.children?.map(key => services[key].title).join(", ");
+      addText(card, "p", item.title + " · " + (nested || flows[child][0]));
+    }
+    tree.append(card);
   }
 }
 
